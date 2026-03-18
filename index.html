@@ -261,7 +261,7 @@ button,input,select{font-family:inherit;border:none;outline:none;cursor:pointer;
 .pcd-img::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.15) 50%,transparent 100%);background-size:200% 100%;animation:shimmer 1.5s infinite;z-index:0;pointer-events:none}
 .pcd-img img{position:relative;z-index:1}
 .pcd-img .pcd-fb{z-index:2}
-.pcd-img img{width:100%;height:100%;object-fit:cover;transition:opacity .3s,transform .4s;display:block;opacity:1}
+.pcd-img img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform .4s ease;display:block;opacity:1;background:var(--bg2)}
 .pcd:hover .pcd-img img{transform:scale(1.07)}
 .pcd-fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:54px;background:linear-gradient(135deg,var(--bg2),var(--bg3));border-radius:0}
 .pcd-bgs{position:absolute;top:7px;left:7px;display:flex;flex-direction:column;gap:3px}
@@ -1217,47 +1217,179 @@ button,input,select{font-family:inherit;border:none;outline:none;cursor:pointer;
 <script>
 /* ─── DATA ─── */
 const BASE=[
-  {id:1,n:'Amul Full Cream Milk',w:'1L Tetra Pack',p:29,m:35,d:17,r:4.8,rv:2841,c:'Grocery',e:'🥛',t:['bestseller'],img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&h=300&fit=crop',info:{calories:62,protein:'3.3g',carbs:'4.8g',fat:'3.5g'},desc:'Rich creamy full cream milk from Amul. Perfect for tea, coffee & cooking.'},
-  {id:2,n:'Whole Wheat Bread',w:'400g Loaf',p:42,m:50,d:16,r:4.5,rv:1203,c:'Grocery',e:'🍞',t:['bestseller'],img:'https://images.unsplash.com/photo-1549931319-a545dcf3bc7c?w=300&h=300&fit=crop',info:{calories:251,protein:'9g',carbs:'43g',fat:'3g'},desc:'Soft freshly baked whole wheat bread. Rich in fiber.'},
-  {id:3,n:'Farm Fresh Eggs',w:'Pack of 12',p:72,m:85,d:15,r:4.9,rv:5620,c:'Grocery',e:'🥚',t:['bestseller'],img:'https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=300&h=300&fit=crop',info:{calories:155,protein:'13g',carbs:'1.1g',fat:'11g'},desc:'Farm fresh eggs from free-range hens. Protein-rich and nutritious.'},
-  {id:4,n:'Basmati Rice Premium',w:'5kg Bag',p:389,m:450,d:14,r:4.7,rv:3102,c:'Grocery',e:'🍚',t:['bestseller'],img:'https://images.unsplash.com/photo-1536304993881-ff86e0c9e14f?w=300&h=300&fit=crop',info:{calories:360,protein:'7g',carbs:'79g',fat:'0.6g'},desc:'Long grain aged basmati rice with perfect aroma.'},
-  {id:5,n:'Organic Toor Dal',w:'1kg Pack',p:145,m:170,d:15,r:4.6,rv:892,c:'Grocery',e:'🫘',t:['organic'],img:'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=300&h=300&fit=crop',info:{calories:343,protein:'22g',carbs:'63g',fat:'1.5g'},desc:'Premium quality organic toor dal. High in protein.'},
-  {id:6,n:'Amul Butter Salted',w:'500g Pack',p:275,m:290,d:5,r:4.8,rv:2102,c:'Grocery',e:'🧈',t:['bestseller'],img:'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=300&h=300&fit=crop',info:{calories:717,protein:'0.9g',carbs:'0.1g',fat:'81g'},desc:'Creamy salted butter made from pasteurized cream.'},
-  {id:7,n:'Greek Yogurt',w:'400g Tub',p:99,m:120,d:18,r:4.7,rv:1540,c:'Grocery',e:'🍦',t:['organic'],img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&h=300&fit=crop',info:{calories:59,protein:'10g',carbs:'3.6g',fat:'0.4g'},desc:'Thick probiotic Greek yogurt. Great with fruits.'},
-  {id:8,n:'Alphonso Mangoes',w:'2kg Box',p:299,m:380,d:21,r:4.9,rv:4320,c:'Grocery',e:'🥭',t:['seasonal','organic'],img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=300&h=300&fit=crop',info:{calories:60,protein:'0.8g',carbs:'15g',fat:'0.4g'},desc:'Premium Ratnagiri Alphonso. Naturally ripened, sweet & juicy.'},
-  {id:9,n:'Baby Spinach',w:'250g Bag',p:35,m:42,d:17,r:4.6,rv:890,c:'Grocery',e:'🥬',t:['organic'],img:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=300&fit=crop',info:{calories:23,protein:'2.9g',carbs:'3.6g',fat:'0.4g'},desc:'Tender organic baby spinach. Washed and ready to eat.'},
-  {id:10,n:'Red Cherry Tomatoes',w:'500g Pack',p:49,m:60,d:18,r:4.5,rv:1230,c:'Grocery',e:'🍅',t:['organic'],img:'https://images.unsplash.com/photo-1546094096-0df4bcabd337?w=300&h=300&fit=crop',info:{calories:18,protein:'0.9g',carbs:'3.9g',fat:'0.2g'},desc:'Sweet cherry tomatoes. Perfect for salads and cooking.'},
-  {id:11,n:'Wireless Earbuds Pro',w:'True Wireless',p:999,m:1499,d:33,r:4.8,rv:7820,c:'Electronics',e:'🎧',t:['bestseller'],img:'https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=300&h=300&fit=crop',info:{},desc:'Premium sound with ANC & 30-hour battery life.'},
-  {id:12,n:'65W GaN Fast Charger',w:'USB-C PD',p:599,m:899,d:33,r:4.7,rv:3450,c:'Electronics',e:'🔌',t:['bestseller'],img:'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=300&h=300&fit=crop',info:{},desc:'Ultra-fast 65W GaN charger. Works with laptops, phones.'},
-  {id:13,n:'20000mAh Power Bank',w:'PD 22.5W',p:1299,m:1999,d:35,r:4.6,rv:2340,c:'Electronics',e:'🔋',t:[],img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&h=300&fit=crop',info:{},desc:'Massive battery with digital display and fast charging.'},
-  {id:14,n:'Smart LED Bulb',w:'9W WiFi',p:349,m:499,d:30,r:4.5,rv:1820,c:'Electronics',e:'💡',t:[],img:'https://images.unsplash.com/photo-1507646227500-4d389b0012be?w=300&h=300&fit=crop',info:{},desc:'16 million colors. Voice control. App-enabled.'},
-  {id:15,n:'Bluetooth Speaker',w:'10W IPX5',p:799,m:1199,d:33,r:4.7,rv:5230,c:'Electronics',e:'🔊',t:['bestseller'],img:'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=300&h=300&fit=crop',info:{},desc:'360° surround sound. 12hr battery. Waterproof.'},
-  {id:16,n:'Paracetamol 500mg',w:'Strip of 15',p:22,m:28,d:21,r:4.9,rv:12000,c:'Medicine',e:'💊',t:['bestseller'],img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop',info:{},desc:'Fast-acting pain relief and fever reducer.'},
-  {id:17,n:'Vitamin C 1000mg',w:'60 Tablets',p:349,m:450,d:22,r:4.8,rv:4320,c:'Medicine',e:'🍋',t:[],img:'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&h=300&fit=crop',info:{calories:25,protein:'0',carbs:'6g',fat:'0'},desc:'High-dose Vitamin C. Immune support & antioxidant.'},
-  {id:18,n:'Dettol Antiseptic',w:'250ml',p:135,m:160,d:16,r:4.8,rv:8902,c:'Medicine',e:'🧴',t:['bestseller'],img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop',info:{},desc:'Trusted antiseptic liquid. Kills 99.9% germs.'},
-  {id:19,n:'Cetaphil Face Wash',w:'250ml Gentle',p:399,m:520,d:23,r:4.8,rv:6750,c:'Beauty',e:'✨',t:['bestseller'],img:'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&h=300&fit=crop',info:{},desc:'Dermatologist recommended. Gentle for all skin types.'},
-  {id:20,n:'Head & Shoulders',w:'340ml',p:199,m:259,d:23,r:4.7,rv:3890,c:'Beauty',e:'🧴',t:[],img:'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=300&h=300&fit=crop',info:{},desc:'Anti-dandruff shampoo. 7-day protection formula.'},
-  {id:21,n:'Sunscreen SPF 50+',w:'50ml PA+++',p:349,m:480,d:27,r:4.6,rv:2340,c:'Beauty',e:'🌞',t:[],img:'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&h=300&fit=crop',info:{},desc:'Broad spectrum SPF 50+. Non-greasy finish.'},
-  {id:22,n:"Haldiram's Bhujia",w:'400g Pack',p:119,m:150,d:21,r:4.7,rv:8902,c:'Food',e:'🥜',t:['bestseller'],img:'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&h=300&fit=crop',info:{calories:540,protein:'12g',carbs:'58g',fat:'30g'},desc:'Crispy Rajasthani bhujia sev. Authentic recipe.'},
-  {id:23,n:'Maggi 2-Min Noodles',w:'Pack of 4',p:72,m:88,d:18,r:4.8,rv:25000,c:'Food',e:'🍜',t:['bestseller'],img:'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=300&h=300&fit=crop',info:{calories:375,protein:'7g',carbs:'52g',fat:'16g'},desc:"India's favourite instant noodles. Ready in 2 minutes."},
-  {id:24,n:'Dark Chocolate 70%',w:'90g Bar',p:149,m:199,d:25,r:4.7,rv:3420,c:'Food',e:'🍫',t:[],img:'https://images.unsplash.com/photo-1481391243133-f96216dcb5d2?w=300&h=300&fit=crop',info:{calories:545,protein:'5g',carbs:'28g',fat:'45g'},desc:'Rich 70% cocoa dark chocolate. Antioxidant-rich.'},
-  {id:25,n:'Darjeeling Green Tea',w:'25 Bags',p:120,m:155,d:23,r:4.6,rv:2100,c:'Food',e:'🍵',t:['organic'],img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&h=300&fit=crop',info:{calories:2,protein:'0',carbs:'0',fat:'0'},desc:'Premium first flush green tea. Rich in antioxidants.'},
-  {id:26,n:'Pedigree Dog Food',w:'3kg Pack',p:799,m:999,d:20,r:4.8,rv:5600,c:'Pets',e:'🐕',t:[],img:'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=300&h=300&fit=crop',info:{calories:360,protein:'22g',carbs:'38g',fat:'13g'},desc:'Complete adult dog nutrition. All breeds formula.'},
-  {id:27,n:'Whiskas Cat Food',w:'1.2kg',p:399,m:520,d:23,r:4.7,rv:2890,c:'Pets',e:'🐱',t:[],img:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=300&h=300&fit=crop',info:{calories:347,protein:'32g',carbs:'20g',fat:'12g'},desc:'Balanced nutrition for adult cats. Ocean fish flavour.'},
-  {id:28,n:'Cotton T-Shirt Men',w:'Round Neck',p:299,m:399,d:25,r:4.5,rv:1230,c:'Fashion',e:'👕',t:[],img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=300&fit=crop',info:{},desc:'Soft 100% cotton tee. Pre-shrunk and colorfast.'},
-  {id:29,n:'Sports Running Shoes',w:'Size 7-11',p:1499,m:2499,d:40,r:4.6,rv:890,c:'Fashion',e:'👟',t:[],img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&h=300&fit=crop',info:{},desc:'Lightweight mesh shoes. Cushioned sole for running.'},
-  {id:30,n:'Vim Dishwash Bar',w:'Pack of 3',p:89,m:105,d:15,r:4.7,rv:6780,c:'Home',e:'🍽️',t:['bestseller'],img:'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=300&h=300&fit=crop',info:{},desc:'Powerful grease-cutting formula. Lemon fragrance.'},
-  {id:31,n:'Dettol Handwash',w:'250ml Pump',p:99,m:125,d:21,r:4.8,rv:9870,c:'Home',e:'🧼',t:['bestseller'],img:'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=300&h=300&fit=crop',info:{},desc:'Kills 99.9% germs. Gentle on skin.'},
-  {id:32,n:'Premium Yoga Mat',w:'6mm TPE',p:599,m:899,d:33,r:4.7,rv:2340,c:'Sports',e:'🧘',t:[],img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&h=300&fit=crop',info:{},desc:'Eco-friendly non-slip TPE yoga mat.'},
-  {id:33,n:'Cricket Ball Set',w:'Pack of 2',p:299,m:399,d:25,r:4.5,rv:780,c:'Sports',e:'🏏',t:[],img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=300&h=300&fit=crop',info:{},desc:'Match quality leather cricket balls.'},
-  {id:34,n:'Baby Diapers L',w:'Pack of 34',p:649,m:849,d:24,r:4.8,rv:4520,c:'Baby',e:'👶',t:[],img:'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300&h=300&fit=crop',info:{},desc:'Ultra-soft 12-hour protection. Wetness indicator.'},
-  {id:35,n:'Atomic Habits',w:'James Clear',p:399,m:599,d:33,r:4.9,rv:18200,c:'Books',e:'📚',t:['bestseller'],img:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&h=300&fit=crop',info:{},desc:'NYT bestseller. Build good habits, break bad ones.'},
-  {id:36,n:'Whey Protein Chocolate',w:'1kg',p:1299,m:1799,d:28,r:4.7,rv:3400,c:'Medicine',e:'💪',t:[],img:'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=300&h=300&fit=crop',info:{calories:120,protein:'24g',carbs:'3g',fat:'2g'},desc:'24g protein per serving. Rich chocolate flavour.'},
-  {id:37,n:'Mamaearth Hair Oil',w:'150ml',p:249,m:320,d:22,r:4.6,rv:2890,c:'Beauty',e:'💆',t:['organic'],img:'https://images.unsplash.com/photo-1617897903246-719242758050?w=300&h=300&fit=crop',info:{},desc:'Natural onion & bhringraj hair growth oil.'},
-  {id:38,n:'Mixed Dry Fruits',w:'500g Box',p:499,m:699,d:28,r:4.8,rv:4100,c:'Food',e:'🌰',t:['organic'],img:'https://images.unsplash.com/photo-1606923829579-0cb981a83e2e?w=300&h=300&fit=crop',info:{calories:607,protein:'16g',carbs:'13g',fat:'55g'},desc:'Premium cashews, almonds, walnuts & raisins.'},
-  {id:39,n:'Vitamin D3 + K2',w:'60 Capsules',p:449,m:599,d:25,r:4.7,rv:2300,c:'Medicine',e:'☀️',t:[],img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop',info:{calories:5,protein:'0',carbs:'0',fat:'0'},desc:'2000IU D3 + 100mcg K2 for bone health.'},
-  {id:40,n:'Rose Face Serum',w:'30ml Dropper',p:649,m:899,d:28,r:4.7,rv:1890,c:'Beauty',e:'🌹',t:[],img:'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&h=300&fit=crop',info:{},desc:'Hyaluronic acid + Vitamin C brightening serum.'},
-];
+  // ── GROCERY ──
+  {id:1,n:'Amul Full Cream Milk',w:'1L Tetra Pack',p:29,m:35,d:17,r:4.8,rv:2841,c:'Grocery',e:'🥛',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&h=400&fit=crop&q=80',
+   info:{calories:62,protein:'3.3g',carbs:'4.8g',fat:'3.5g'},desc:'Rich creamy full cream milk from Amul. Perfect for tea, coffee & cooking.'},
+
+  {id:2,n:'Whole Wheat Bread',w:'400g Loaf',p:42,m:50,d:16,r:4.5,rv:1203,c:'Grocery',e:'🍞',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop&q=80',
+   info:{calories:251,protein:'9g',carbs:'43g',fat:'3g'},desc:'Soft freshly baked whole wheat bread. Rich in fiber.'},
+
+  {id:3,n:'Farm Fresh Eggs',w:'Pack of 12',p:72,m:85,d:15,r:4.9,rv:5620,c:'Grocery',e:'🥚',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=400&fit=crop&q=80',
+   info:{calories:155,protein:'13g',carbs:'1.1g',fat:'11g'},desc:'Farm fresh eggs from free-range hens. Protein-rich and nutritious.'},
+
+  {id:4,n:'Basmati Rice Premium',w:'5kg Bag',p:389,m:450,d:14,r:4.7,rv:3102,c:'Grocery',e:'🍚',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=400&fit=crop&q=80',
+   info:{calories:360,protein:'7g',carbs:'79g',fat:'0.6g'},desc:'Long grain aged basmati rice with perfect aroma.'},
+
+  {id:5,n:'Organic Toor Dal',w:'1kg Pack',p:145,m:170,d:15,r:4.6,rv:892,c:'Grocery',e:'🫘',t:['organic'],
+   img:'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=400&h=400&fit=crop&q=80',
+   info:{calories:343,protein:'22g',carbs:'63g',fat:'1.5g'},desc:'Premium quality organic toor dal. High in protein.'},
+
+  {id:6,n:'Amul Butter Salted',w:'500g Pack',p:275,m:290,d:5,r:4.8,rv:2102,c:'Grocery',e:'🧈',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&q=80',
+   info:{calories:717,protein:'0.9g',carbs:'0.1g',fat:'81g'},desc:'Creamy salted butter made from pasteurized cream.'},
+
+  {id:7,n:'Greek Yogurt',w:'400g Tub',p:99,m:120,d:18,r:4.7,rv:1540,c:'Grocery',e:'🍦',t:['organic'],
+   img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=400&fit=crop&q=80',
+   info:{calories:59,protein:'10g',carbs:'3.6g',fat:'0.4g'},desc:'Thick probiotic Greek yogurt. Great with fruits.'},
+
+  {id:8,n:'Alphonso Mangoes',w:'2kg Box',p:299,m:380,d:21,r:4.9,rv:4320,c:'Grocery',e:'🥭',t:['seasonal','organic'],
+   img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=400&fit=crop&q=80',
+   info:{calories:60,protein:'0.8g',carbs:'15g',fat:'0.4g'},desc:'Premium Ratnagiri Alphonso. Naturally ripened, sweet & juicy.'},
+
+  {id:9,n:'Baby Spinach',w:'250g Bag',p:35,m:42,d:17,r:4.6,rv:890,c:'Grocery',e:'🥬',t:['organic'],
+   img:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&h=400&fit=crop&q=80',
+   info:{calories:23,protein:'2.9g',carbs:'3.6g',fat:'0.4g'},desc:'Tender organic baby spinach. Washed and ready to eat.'},
+
+  {id:10,n:'Red Cherry Tomatoes',w:'500g Pack',p:49,m:60,d:18,r:4.5,rv:1230,c:'Grocery',e:'🍅',t:['organic'],
+   img:'https://images.unsplash.com/photo-1546094096-0df4bcabd337?w=400&h=400&fit=crop&q=80',
+   info:{calories:18,protein:'0.9g',carbs:'3.9g',fat:'0.2g'},desc:'Sweet cherry tomatoes. Perfect for salads and cooking.'},
+
+  // ── ELECTRONICS ──
+  {id:11,n:'Wireless Earbuds Pro',w:'True Wireless',p:999,m:1499,d:33,r:4.8,rv:7820,c:'Electronics',e:'🎧',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Premium sound with ANC & 30-hour battery life.'},
+
+  {id:12,n:'65W GaN Fast Charger',w:'USB-C PD',p:599,m:899,d:33,r:4.7,rv:3450,c:'Electronics',e:'🔌',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Ultra-fast 65W GaN charger. Works with laptops, phones.'},
+
+  {id:13,n:'20000mAh Power Bank',w:'PD 22.5W',p:1299,m:1999,d:35,r:4.6,rv:2340,c:'Electronics',e:'🔋',t:[],
+   img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Massive battery with digital display and fast charging.'},
+
+  {id:14,n:'Smart LED Bulb',w:'9W WiFi',p:349,m:499,d:30,r:4.5,rv:1820,c:'Electronics',e:'💡',t:[],
+   img:'https://images.unsplash.com/photo-1621600411688-4be93cd68504?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'16 million colors. Voice control. App-enabled.'},
+
+  {id:15,n:'Bluetooth Speaker',w:'10W IPX5',p:799,m:1199,d:33,r:4.7,rv:5230,c:'Electronics',e:'🔊',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'360° surround sound. 12hr battery. Waterproof.'},
+
+  // ── MEDICINE ──
+  {id:16,n:'Paracetamol 500mg',w:'Strip of 15',p:22,m:28,d:21,r:4.9,rv:12000,c:'Medicine',e:'💊',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Fast-acting pain relief and fever reducer.'},
+
+  {id:17,n:'Vitamin C 1000mg',w:'60 Tablets',p:349,m:450,d:22,r:4.8,rv:4320,c:'Medicine',e:'🍋',t:[],
+   img:'https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&h=400&fit=crop&q=80',
+   info:{calories:25,protein:'0',carbs:'6g',fat:'0'},desc:'High-dose Vitamin C. Immune support & antioxidant.'},
+
+  {id:18,n:'Dettol Antiseptic',w:'250ml',p:135,m:160,d:16,r:4.8,rv:8902,c:'Medicine',e:'🧴',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Trusted antiseptic liquid. Kills 99.9% germs.'},
+
+  // ── BEAUTY ──
+  {id:19,n:'Cetaphil Face Wash',w:'250ml Gentle',p:399,m:520,d:23,r:4.8,rv:6750,c:'Beauty',e:'✨',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Dermatologist recommended. Gentle for all skin types.'},
+
+  {id:20,n:'Head & Shoulders',w:'340ml',p:199,m:259,d:23,r:4.7,rv:3890,c:'Beauty',e:'🧴',t:[],
+   img:'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Anti-dandruff shampoo. 7-day protection formula.'},
+
+  {id:21,n:'Sunscreen SPF 50+',w:'50ml PA+++',p:349,m:480,d:27,r:4.6,rv:2340,c:'Beauty',e:'🌞',t:[],
+   img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Broad spectrum SPF 50+. Non-greasy finish.'},
+
+  // ── FOOD ──
+  {id:22,n:"Haldiram's Bhujia",w:'400g Pack',p:119,m:150,d:21,r:4.7,rv:8902,c:'Food',e:'🥜',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=400&fit=crop&q=80',
+   info:{calories:540,protein:'12g',carbs:'58g',fat:'30g'},desc:'Crispy Rajasthani bhujia sev. Authentic recipe.'},
+
+  {id:23,n:'Maggi 2-Min Noodles',w:'Pack of 4',p:72,m:88,d:18,r:4.8,rv:25000,c:'Food',e:'🍜',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&h=400&fit=crop&q=80',
+   info:{calories:375,protein:'7g',carbs:'52g',fat:'16g'},desc:"India's favourite instant noodles. Ready in 2 minutes."},
+
+  {id:24,n:'Dark Chocolate 70%',w:'90g Bar',p:149,m:199,d:25,r:4.7,rv:3420,c:'Food',e:'🍫',t:[],
+   img:'https://images.unsplash.com/photo-1481391243133-f96216dcb5d2?w=400&h=400&fit=crop&q=80',
+   info:{calories:545,protein:'5g',carbs:'28g',fat:'45g'},desc:'Rich 70% cocoa dark chocolate. Antioxidant-rich.'},
+
+  {id:25,n:'Darjeeling Green Tea',w:'25 Bags',p:120,m:155,d:23,r:4.6,rv:2100,c:'Food',e:'🍵',t:['organic'],
+   img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=400&fit=crop&q=80',
+   info:{calories:2,protein:'0',carbs:'0',fat:'0'},desc:'Premium first flush green tea. Rich in antioxidants.'},
+
+  // ── PETS ──
+  {id:26,n:'Pedigree Dog Food',w:'3kg Pack',p:799,m:999,d:20,r:4.8,rv:5600,c:'Pets',e:'🐕',t:[],
+   img:'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=400&fit=crop&q=80',
+   info:{calories:360,protein:'22g',carbs:'38g',fat:'13g'},desc:'Complete adult dog nutrition. All breeds formula.'},
+
+  {id:27,n:'Whiskas Cat Food',w:'1.2kg',p:399,m:520,d:23,r:4.7,rv:2890,c:'Pets',e:'🐱',t:[],
+   img:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=400&fit=crop&q=80',
+   info:{calories:347,protein:'32g',carbs:'20g',fat:'12g'},desc:'Balanced nutrition for adult cats. Ocean fish flavour.'},
+
+  // ── FASHION ──
+  {id:28,n:'Cotton T-Shirt Men',w:'Round Neck',p:299,m:399,d:25,r:4.5,rv:1230,c:'Fashion',e:'👕',t:[],
+   img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Soft 100% cotton tee. Pre-shrunk and colorfast.'},
+
+  {id:29,n:'Sports Running Shoes',w:'Size 7-11',p:1499,m:2499,d:40,r:4.6,rv:890,c:'Fashion',e:'👟',t:[],
+   img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Lightweight mesh shoes. Cushioned sole for running.'},
+
+  // ── HOME ──
+  {id:30,n:'Vim Dishwash Bar',w:'Pack of 3',p:89,m:105,d:15,r:4.7,rv:6780,c:'Home',e:'🍽️',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Powerful grease-cutting formula. Lemon fragrance.'},
+
+  {id:31,n:'Dettol Handwash',w:'250ml Pump',p:99,m:125,d:21,r:4.8,rv:9870,c:'Home',e:'🧼',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Kills 99.9% germs. Gentle on skin.'},
+
+  // ── SPORTS ──
+  {id:32,n:'Premium Yoga Mat',w:'6mm TPE',p:599,m:899,d:33,r:4.7,rv:2340,c:'Sports',e:'🧘',t:[],
+   img:'https://images.unsplash.com/photo-1601925228269-d8ed92a25ad7?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Eco-friendly non-slip TPE yoga mat.'},
+
+  {id:33,n:'Cricket Ball Set',w:'Pack of 2',p:299,m:399,d:25,r:4.5,rv:780,c:'Sports',e:'🏏',t:[],
+   img:'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Match quality leather cricket balls.'},
+
+  // ── BABY ──
+  {id:34,n:'Baby Diapers L',w:'Pack of 34',p:649,m:849,d:24,r:4.8,rv:4520,c:'Baby',e:'👶',t:[],
+   img:'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Ultra-soft 12-hour protection. Wetness indicator.'},
+
+  // ── BOOKS ──
+  {id:35,n:'Atomic Habits',w:'James Clear',p:399,m:599,d:33,r:4.9,rv:18200,c:'Books',e:'📚',t:['bestseller'],
+   img:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'NYT bestseller. Build good habits, break bad ones.'},
+
+  {id:36,n:'Whey Protein Chocolate',w:'1kg',p:1299,m:1799,d:28,r:4.7,rv:3400,c:'Medicine',e:'💪',t:[],
+   img:'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=400&h=400&fit=crop&q=80',
+   info:{calories:120,protein:'24g',carbs:'3g',fat:'2g'},desc:'24g protein per serving. Rich chocolate flavour.'},
+
+  // ── BEAUTY EXTRA ──
+  {id:37,n:'Mamaearth Hair Oil',w:'150ml',p:249,m:320,d:22,r:4.6,rv:2890,c:'Beauty',e:'💆',t:['organic'],
+   img:'https://images.unsplash.com/photo-1571781565036-d3f759be73e4?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Natural onion & bhringraj hair growth oil.'},
+
+  // ── FOOD EXTRA ──
+  {id:38,n:'Mixed Dry Fruits',w:'500g Box',p:499,m:699,d:28,r:4.8,rv:4100,c:'Food',e:'🌰',t:['organic'],
+   img:'https://images.unsplash.com/photo-1606923829579-0cb981a83e2e?w=400&h=400&fit=crop&q=80',
+   info:{calories:607,protein:'16g',carbs:'13g',fat:'55g'},desc:'Premium cashews, almonds, walnuts & raisins.'},
+
+  {id:39,n:'Vitamin D3 + K2',w:'60 Capsules',p:449,m:599,d:25,r:4.7,rv:2300,c:'Medicine',e:'☀️',t:[],
+   img:'https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&h=400&fit=crop&q=80',
+   info:{calories:5,protein:'0',carbs:'0',fat:'0'},desc:'2000IU D3 + 100mcg K2 for bone health.'},
+
+  {id:40,n:'Rose Face Serum',w:'30ml Dropper',p:649,m:899,d:28,r:4.7,rv:1890,c:'Beauty',e:'🌹',t:[],
+   img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop&q=80',
+   info:{},desc:'Hyaluronic acid + Vitamin C brightening serum.'},
+];;
 const CATS=[
   {n:'Grocery',e:'🛒',bg:'#E8F5E9',ic:'#1B5E20'},{n:'Electronics',e:'📱',bg:'#E3F2FD',ic:'#0D47A1'},
   {n:'Medicine',e:'💊',bg:'#FFF3E0',ic:'#E65100'},{n:'Beauty',e:'💄',bg:'#FCE4EC',ic:'#880E4F'},
